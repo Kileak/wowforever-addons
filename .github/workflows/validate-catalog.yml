@@ -1,0 +1,46 @@
+name: Validate Addon Catalog (v2)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate catalog.json v2 schema
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("catalog.json", "utf8"));
+            if (data.schemaVersion !== 2) throw new Error("schemaVersion must be 2");
+            if (!Array.isArray(data.addons)) throw new Error("addons must be an array");
+            const validFlavors = new Set(["forever", "retail", "classic_era", "classic", "anniversary"]);
+            const seenIds = new Set();
+            for (const addon of data.addons) {
+              if (!addon.id || typeof addon.id !== "string") throw new Error("Missing addon.id");
+              if (seenIds.has(addon.id)) throw new Error("Duplicate addon.id: " + addon.id);
+              seenIds.add(addon.id);
+              if (!addon.name) throw new Error("Missing name for " + addon.id);
+              if (!addon.versions || typeof addon.versions !== "object") throw new Error("Missing versions for " + addon.id);
+              for (const [flavor, info] of Object.entries(addon.versions)) {
+                if (!validFlavors.has(flavor)) throw new Error("Invalid flavor " + flavor + " in " + addon.id);
+                if (!info.latestVersion) throw new Error("Missing latestVersion for " + addon.id + "/" + flavor);
+                if (!Array.isArray(info.folders) || info.folders.length === 0) throw new Error("Missing folders for " + addon.id + "/" + flavor);
+                for (const f of info.folders) {
+                  if (!f || f.includes("..") || f.includes("/") || f.includes("\\")) {
+                    throw new Error("Unsafe folder name " + f + " in " + addon.id);
+                  }
+                }
+                if (!info.downloadUrl || !info.downloadUrl.startsWith("https://")) {
+                  throw new Error("downloadUrl must use https:// for " + addon.id + "/" + flavor);
+                }
+              }
+            }
+            console.log("catalog.json valid (" + data.addons.length + " addons)");
+          '

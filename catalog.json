@@ -15,6 +15,21 @@
           "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/best-friends-v1.3.2/BestFriends-forever-1.3.2.zip"
         }
       }
+    },
+    {
+      "id": "transmute-watch",
+      "name": "Transmute Watch",
+      "description": "Tracks crafting cooldowns across all characters and alerts when any cooldown is ready.",
+      "iconUrl": "https://raw.githubusercontent.com/Kileak/wowforever-addons/main/icons/transmute-watch.png",
+      "versions": {
+        "forever": {
+          "latestVersion": "1.0.0",
+          "folders": [
+            "TransmuteWatch"
+          ],
+          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/transmute-watch-v1.0.0/TransmuteWatch-forever-1.0.0.zip"
+        }
+      }
     }
   ]
 }

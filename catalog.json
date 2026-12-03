@@ -23,11 +23,11 @@
       "iconUrl": "https://raw.githubusercontent.com/Kileak/wowforever-addons/main/icons/transmute-watch.png",
       "versions": {
         "forever": {
-          "latestVersion": "1.0.0",
+          "latestVersion": "1.1.0",
           "folders": [
             "TransmuteWatch"
           ],
-          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/transmute-watch-v1.0.0/TransmuteWatch-forever-1.0.0.zip"
+          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/transmute-watch-v1.1.0/TransmuteWatch-forever-1.1.0.zip"
         }
       }
     }

@@ -30,6 +30,21 @@
           "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/transmute-watch-v1.1.0/TransmuteWatch-forever-1.1.0.zip"
         }
       }
+    },
+    {
+      "id": "fish-watch",
+      "name": "FishWatch",
+      "description": "Fishing loot tracker and drop-rate analytics for World of Warcraft Forever.",
+      "iconUrl": "https://raw.githubusercontent.com/Kileak/wowforever-addons/main/icons/fish-watch.png",
+      "versions": {
+        "forever": {
+          "latestVersion": "1.1.0",
+          "folders": [
+            "FishWatch"
+          ],
+          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/fish-watch-v1.1.0/FishWatch-forever-1.1.0.zip"
+        }
+      }
     }
   ]
 }

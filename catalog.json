@@ -45,6 +45,21 @@
           "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/fish-watch-v1.1.0/FishWatch-forever-1.1.0.zip"
         }
       }
+    },
+    {
+      "id": "hunter-tools",
+      "name": "Hunter Tools",
+      "description": "Compact hunter pet status HUD showing loyalty, happiness, pet experience, and quick pet actions.",
+      "iconUrl": "https://raw.githubusercontent.com/Kileak/wowforever-addons/main/icons/hunter-tools.png",
+      "versions": {
+        "forever": {
+          "latestVersion": "1.0.0",
+          "folders": [
+            "huntertools"
+          ],
+          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/hunter-tools-v1.0.0/HunterTools-forever-1.0.0.zip"
+        }
+      }
     }
   ]
 }

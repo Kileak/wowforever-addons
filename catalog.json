@@ -8,11 +8,11 @@
       "iconUrl": "https://raw.githubusercontent.com/Kileak/wowforever-addons/main/icons/best-friends.png",
       "versions": {
         "forever": {
-          "latestVersion": "1.11.4",
+          "latestVersion": "1.12.0",
           "folders": [
             "BestFriends"
           ],
-          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/best-friends-v1.11.4/BestFriends-forever-1.11.4.zip"
+          "downloadUrl": "https://github.com/Kileak/wowforever-addons/releases/download/best-friends-v1.12.0/BestFriends-forever-1.12.0.zip"
         }
       }
     },
